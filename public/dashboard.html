@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Takvim - Eğitim Alanları Rezervasyon Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+
+  <div class="page">
+
+    <div class="card" id="new-reservation-card" style="display:none">
+      <h2>Yeni Rezervasyon</h2>
+
+      <label>Alan</label>
+      <select id="space-select"></select>
+
+      <label>
+        <input type="checkbox" id="recurring-toggle" style="width:auto;display:inline-block;margin-right:6px" />
+        Tekrarlı (haftalık, dönem boyunca)
+      </label>
+
+      <div id="single-fields">
+        <label>Tarih</label>
+        <input type="date" id="date-field" />
+      </div>
+
+      <div id="recurring-fields" style="display:none">
+        <div class="row">
+          <div>
+            <label>Haftanın günü</label>
+            <select id="weekday-field">
+              <option value="1">Pazartesi</option>
+              <option value="2">Salı</option>
+              <option value="3">Çarşamba</option>
+              <option value="4">Perşembe</option>
+              <option value="5">Cuma</option>
+              <option value="6">Cumartesi</option>
+              <option value="0">Pazar</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Başlangıç tarihi</label>
+            <input type="date" id="date-start-field" />
+          </div>
+          <div>
+            <label>Bitiş tarihi</label>
+            <input type="date" id="date-end-field" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Başlangıç saati</label>
+          <input type="time" id="start-time-field" />
+        </div>
+        <div>
+          <label>Bitiş saati</label>
+          <input type="time" id="end-time-field" />
+        </div>
+      </div>
+
+      <label>Açıklama</label>
+      <input type="text" id="description-field" placeholder="örn. Veri Yapıları dersi" />
+
+      <label>Durum</label>
+      <select id="status-field">
+        <option value="onayli">Onaylı</option>
+        <option value="blok">Blok</option>
+      </select>
+
+      <button class="btn btn-primary" id="create-btn">Rezervasyon Oluştur</button>
+      <div id="create-error" class="error-box" style="display:none"></div>
+      <div id="create-info" class="info-box" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <h2>Rezervasyonlar</h2>
+      <div class="row" style="margin-bottom:14px">
+        <div>
+          <label>Alana göre filtrele</label>
+          <select id="filter-space"><option value="">Tüm alanlar</option></select>
+        </div>
+        <div>
+          <label>Başlangıç tarihi</label>
+          <input type="date" id="filter-from" />
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Tarih</th><th>Saat</th><th>Alan</th><th>Birim</th><th>Açıklama</th><th>Giren</th><th>Durum</th><th></th></tr>
+        </thead>
+        <tbody id="reservations-body"></tbody>
+      </table>
+      <p class="muted" id="empty-msg" style="display:none">Bu filtreye uyan rezervasyon yok.</p>
+    </div>
+
+
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

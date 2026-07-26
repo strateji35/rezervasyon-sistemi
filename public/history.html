@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Geçmiş - Eğitim Alanları Rezervasyon Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+  <div class="page">
+    <div class="card">
+      <h2>Rezervasyon Geçmişi</h2>
+      <div class="row">
+        <div>
+          <label>Alan</label>
+          <select id="filter-space"><option value="">Tüm alanlar</option></select>
+        </div>
+        <div>
+          <label>Durum</label>
+          <select id="filter-status">
+            <option value="">Tüm durumlar</option>
+            <option value="onayli">Onaylı</option>
+            <option value="iptal">İptal</option>
+            <option value="blok">Blok</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Başlangıç</label>
+          <input type="date" id="filter-from" />
+        </div>
+        <div>
+          <label>Bitiş</label>
+          <input type="date" id="filter-to" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Geçmiş Rezervasyonlar</h2>
+      <table>
+        <thead>
+          <tr><th>Tarih</th><th>Saat</th><th>Alan</th><th>Birim</th><th>Açıklama</th><th>Giren</th><th>Durum</th></tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+      <p class="muted" id="history-empty" style="display:none">Bu filtreye uyan geçmiş rezervasyon bulunamadı.</p>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yönetim - Eğitim Alanları Rezervasyon Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+
+  <div class="page">
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Birimler</h2>
+        <table>
+          <thead><tr><th>Ad</th><th>Tip</th><th></th></tr></thead>
+          <tbody id="units-body"></tbody>
+        </table>
+
+        <label>Birim adı</label>
+        <input type="text" id="unit-name" placeholder="örn. Elektrik-Elektronik Müh. Bölüm Başkanlığı" />
+        <label>Tip</label>
+        <select id="unit-type">
+          <option value="bolum">Bölüm Başkanlığı</option>
+          <option value="dekanlik">Dekanlık</option>
+        </select>
+        <button class="btn btn-primary" id="add-unit-btn">Birim Ekle</button>
+        <button class="btn btn-ghost" id="cancel-unit-edit-btn" type="button" style="display:none">İptal</button>
+        <div id="unit-error" class="error-box" style="display:none"></div>
+      </div>
+
+      <div class="card">
+        <h2>Alanlar</h2>
+        <table>
+          <thead><tr><th>Ad</th><th>Tip</th><th>Birim</th><th>Kapasite</th><th>Ekipman</th><th>Notlar</th><th></th></tr></thead>
+          <tbody id="spaces-body"></tbody>
+        </table>
+
+        <label>Alan adı</label>
+        <input type="text" id="space-name" placeholder="örn. Bilgisayar Lab 1" />
+        <label>Tip</label>
+        <select id="space-type">
+          <option value="sinif">Sınıf</option>
+          <option value="lab">Laboratuvar</option>
+          <option value="toplanti">Toplantı Salonu</option>
+          <option value="konferans">Konferans Salonu</option>
+        </select>
+        <label>Birim</label>
+        <select id="space-unit"></select>
+        <label>Kapasite (opsiyonel)</label>
+        <input type="number" id="space-capacity" />
+        <label>Ekipman (virgülle ayrılmış)</label>
+        <input type="text" id="space-equipment" placeholder="örn. Projeksiyon, Beyaz Tahta" />
+        <label>Notlar</label>
+        <textarea id="space-notes" rows="3" placeholder="Özel talimatlar ya da kullanım notları"></textarea>
+        <button class="btn btn-primary" id="add-space-btn">Alan Ekle</button>
+        <button class="btn btn-ghost" id="cancel-space-edit-btn" type="button" style="display:none">İptal</button>
+        <div id="space-error" class="error-box" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kullanıcılar</h2>
+      <table>
+        <thead><tr><th>Ad Soyad</th><th>Kullanıcı Adı</th><th>Rol</th><th>Atandığı Birim</th><th></th></tr></thead>
+        <tbody id="users-body"></tbody>
+      </table>
+
+      <div class="row">
+        <div>
+          <label>Ad Soyad</label>
+          <input type="text" id="user-fullname" />
+        </div>
+        <div>
+          <label>Kullanıcı adı</label>
+          <input type="text" id="user-username" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Şifre</label>
+          <input type="password" id="user-password" />
+        </div>
+        <div>
+          <label>Rol</label>
+          <select id="user-role">
+            <option value="okuyucu">Okuyucu</option>
+            <option value="yazar">Yazma Yetkili</option>
+            <option value="admin">Yönetici</option>
+          </select>
+        </div>
+      </div>
+      <div id="user-unit-field">
+        <label>Atanacağı Birim (yazma yetkili için)</label>
+        <select id="user-unit"></select>
+      </div>
+      <button class="btn btn-primary" id="add-user-btn">Kullanıcı Ekle</button>
+      <button class="btn btn-ghost" id="cancel-user-edit-btn" type="button" style="display:none">İptal</button>
+      <div id="user-error" class="error-box" style="display:none"></div>
+    </div>
+
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

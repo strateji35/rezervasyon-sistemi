@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Program - Eğitim Alanları Rezervasyon Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+  <div class="page">
+    <div class="card">
+      <h2>Haftalık Ders Programı</h2>
+      <div class="row" style="margin-bottom:14px">
+        <div>
+          <label>Alan</label>
+          <select id="schedule-space"><option value="">Seçiniz</option></select>
+        </div>
+        <div>
+          <label>Başlangıç tarihi</label>
+          <input type="date" id="schedule-date-start" />
+        </div>
+        <div>
+          <label>Bitiş tarihi</label>
+          <input type="date" id="schedule-date-end" />
+        </div>
+      </div>
+      <button class="btn btn-primary" id="schedule-search-btn">Programı Göster</button>
+      <div id="schedule-error" class="error-box" style="display:none;margin-top:12px"></div>
+      <div id="schedule-info" class="info-box" style="display:none;margin-top:12px"></div>
+      <div id="schedule-results" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/schedule.js"></script>
+</body>
+</html>

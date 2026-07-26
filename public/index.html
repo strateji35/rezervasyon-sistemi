@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Giriş - Eğitim Alanları Rezervasyon Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="login-branding" aria-hidden="true">
+    <div class="brand-copy">Made by mcaglar</div>
+    <img class="brand-logo" src="/js/logo.png" alt="MC logo" />
+  </div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <h1>Rezervasyon Sistemi</h1>
+      <p class="sub">Fakülte eğitim alanları rezervasyonu</p>
+
+      <label for="username">Kullanıcı adı</label>
+      <input id="username" type="text" autocomplete="username" />
+
+      <label for="password">Şifre</label>
+      <input id="password" type="password" autocomplete="current-password" />
+
+      <button class="btn btn-primary" style="width:100%" id="login-btn">Giriş Yap</button>
+      <div id="error" class="error-box" style="display:none"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

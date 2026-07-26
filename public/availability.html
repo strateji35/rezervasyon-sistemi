@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Uygunluk - Eğitim Alanları Rezervasyon Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+  <div class="page">
+    <div class="card">
+      <h2>Uygunluk Ara</h2>
+      <div class="row" style="margin-bottom:14px">
+        <div>
+          <label>Tip</label>
+          <select id="availability-type">
+            <option value="">Tümü</option>
+            <option value="sinif">Sınıf</option>
+            <option value="lab">Lab</option>
+            <option value="konferans">Konferans</option>
+            <option value="toplanti">Toplantı</option>
+          </select>
+        </div>
+        <div>
+          <label>Kapasite min</label>
+          <input type="number" id="availability-capacity-min" min="0" placeholder="0" />
+        </div>
+        <div>
+          <label>Kapasite max</label>
+          <input type="number" id="availability-capacity-max" min="0" placeholder="0" />
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:14px">
+        <div>
+          <label>Mod</label>
+          <select id="availability-mode">
+            <option value="date">Tek Tarih</option>
+            <option value="weekday">Haftanın Günü</option>
+            <option value="weekly">Haftalık Tekrar</option>
+            <option value="range">Tarih Aralığı</option>
+          </select>
+        </div>
+        <div>
+          <label>Başlangıç saati</label>
+          <input type="time" id="availability-start-time" />
+        </div>
+        <div>
+          <label>Bitiş saati</label>
+          <input type="time" id="availability-end-time" />
+        </div>
+      </div>
+      <div id="availability-date-block">
+        <label>Tarih</label>
+        <input type="date" id="availability-date" />
+      </div>
+      <div id="availability-weekly-block" style="display:none">
+        <div class="row">
+          <div id="availability-weekday-block">
+            <label>Haftanın günü</label>
+            <select id="availability-weekday">
+              <option value="1">Pazartesi</option>
+              <option value="2">Salı</option>
+              <option value="3">Çarşamba</option>
+              <option value="4">Perşembe</option>
+              <option value="5">Cuma</option>
+              <option value="6">Cumartesi</option>
+              <option value="0">Pazar</option>
+            </select>
+          </div>
+          <div id="availability-range-block">
+            <label>Başlangıç tarihi</label>
+            <input type="date" id="availability-date-start" />
+          </div>
+          <div id="availability-range-end-block">
+            <label>Bitiş tarihi</label>
+            <input type="date" id="availability-date-end" />
+          </div>
+        </div>
+        <p class="muted" style="margin-top: 10px; font-size: 13px;">Haftanın günü modu için tarih aralığı isteğe bağlıdır; boş bırakılırsa bugünden itibaren 4 haftalık aralık kullanılır.</p>
+      </div>
+      <button class="btn btn-primary" id="availability-search-btn">Ara</button>
+      <div id="availability-error" class="error-box" style="display:none;margin-top:12px"></div>
+      <div id="availability-info" class="info-box" style="display:none;margin-top:12px"></div>
+      <table style="margin-top:14px">
+        <thead>
+          <tr><th>Alan</th><th>Tip</th><th>Kapasite</th><th>Ekipman</th><th>Birim</th><th>Boş Tarihler</th></tr>
+        </thead>
+        <tbody id="availability-body"></tbody>
+      </table>
+      <p class="muted" id="availability-empty-msg" style="display:none">Bu kriterlere uyan boş alan yok.</p>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/availability.js"></script>
+</body>
+</html>
